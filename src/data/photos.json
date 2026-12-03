@@ -1,5 +1,18 @@
 [
   {
-    "image": "/images/photos/MERUNGGU VOL 2 (115).JPG"
+    "image": "/images/photos/photo-01.jpg",
+    "alt": "Gigs Kito Documentation 01"
+  },
+  {
+    "image": "/images/photos/photo-02.jpg",
+    "alt": "Gigs Kito Documentation 02"
+  },
+  {
+    "image": "/images/photos/photo-03.jpg",
+    "alt": "Gigs Kito Documentation 03"
+  },
+  {
+    "image": "/images/photos/MERUNGGU VOL 2 (115).JPG",
+    "alt": "Merunggu Vol 2"
   }
 ]
