@@ -1,0 +1,96 @@
+media:
+  - name: zine-images
+    label: Zine Covers
+    input: public/images/zines
+    output: /images/zines
+
+  - name: event-images
+    label: Event Posters
+    input: public/images/events
+    output: /images/events
+
+  - name: photo-images
+    label: Photo Gallery
+    input: public/images/photos
+    output: /images/photos
+
+  - name: partner-images
+    label: Media Partner Posters
+    input: public/images/media-partners
+    output: /images/media-partners
+
+content:
+  - name: zines
+    label: Zine Collection
+    type: file
+    path: src/data/zines.json
+    list: true
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: slug
+        type: string
+        required: true
+      - name: category
+        type: string
+      - name: subtitle
+        type: string
+      - name: description
+        type: text
+      - name: cover
+        type: image
+        options:
+          media: zine-images
+      - name: readLink
+        type: string
+
+  - name: coming-shows
+    label: Coming Show
+    type: file
+    path: src/data/coming-shows.json
+    list: true
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: slug
+        type: string
+        required: true
+      - name: category
+        type: string
+      - name: poster
+        type: image
+        options:
+          media: event-images
+      - name: eventLink
+        type: string
+
+  - name: photos
+    label: Photo Archive
+    type: file
+    path: src/data/photos.json
+    list: true
+    fields:
+      - name: image
+        type: image
+        options:
+          media: photo-images
+      - name: alt
+        type: string
+
+  - name: media-partners
+    label: Media Partner
+    type: file
+    path: src/data/media-partners.json
+    list: true
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: poster
+        type: image
+        options:
+          media: partner-images
+      - name: eventLink
+        type: string
