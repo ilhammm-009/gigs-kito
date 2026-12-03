@@ -1,34 +1,46 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
+import partners from '../../../data/media-partners.json';
+
+export function getStaticPaths() {
+    return partners.map((partner) => ({
+        params: { slug: partner.slug },
+        props: { partner },
+    }));
+}
+
+const { partner } = Astro.props;
 ---
 
 <Layout>
     <Navbar />
 
-    <main class="event-detail">
-        <div class="event-poster">
+    <main class="partner-detail">
+        <div class="partner-poster">
             <img
-                src="/images/events/rockultura-2027.jpg"
-                alt="Rockultura 2027 Event Poster"
+                src={partner.poster}
+                alt={`${partner.title} Event Poster`}
             />
         </div>
 
-        <div class="event-action">
-            <a
-                href="https://www.instagram.com/p/DgZXRS3m3vP/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
-                target="_blank"
-                rel="noopener noreferrer"
-                class="check-button"
-            >
-                CHECK EVENT ↗
-            </a>
+        <div class="partner-action">
+            {partner.eventLink && (
+                <a
+                    href={partner.eventLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="view-button"
+                >
+                    VIEW EVENT ↗
+                </a>
+            )}
         </div>
     </main>
 </Layout>
 
 <style>
-    .event-detail {
+    .partner-detail {
         min-height: calc(100vh - 80px);
         padding: 100px 5%;
         display: flex;
@@ -37,19 +49,19 @@ import Navbar from '../../../components/Navbar.astro';
         gap: 60px;
     }
 
-    .event-poster {
+    .partner-poster {
         width: 100%;
         max-width: 480px;
     }
 
-    .event-poster img {
+    .partner-poster img {
         display: block;
         width: 100%;
         height: auto;
         object-fit: cover;
     }
 
-    .check-button {
+    .view-button {
         display: inline-block;
         padding: 16px 24px;
         background: var(--color-acid);
@@ -60,12 +72,12 @@ import Navbar from '../../../components/Navbar.astro';
         transition: 0.2s ease;
     }
 
-    .check-button:hover {
+    .view-button:hover {
         background: var(--color-white);
     }
 
     @media (max-width: 768px) {
-        .event-detail {
+        .partner-detail {
             min-height: auto;
             padding: 60px 6%;
             flex-direction: column;

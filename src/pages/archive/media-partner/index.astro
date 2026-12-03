@@ -22,10 +22,8 @@ import partners from '../../../data/media-partners.json';
                 <div class="partner-grid">
                     {partners.map((partner) => (
                         <a
-                            href={partner.eventLink}
+                            href={`/archive/media-partner/${partner.slug}`}
                             class="partner-card"
-                            target="_blank"
-                            rel="noopener noreferrer"
                         >
                             <div class="partner-poster">
                                 <img

@@ -88,6 +88,9 @@ content:
       - name: title
         type: string
         required: true
+      - name: slug
+        type: string
+        required: true
       - name: poster
         type: image
         options:
