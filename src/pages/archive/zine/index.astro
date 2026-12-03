@@ -1,0 +1,136 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+---
+
+<Layout>
+    <Navbar />
+
+    <main class="zine-page">
+        <section class="zine-heading">
+            <span>ARCHIVE / PUBLICATIONS</span>
+            <h1>ZINE COLLECTION</h1>
+            <p>
+                Independent music stories, band profiles,
+                and publications from the local scene.
+            </p>
+        </section>
+
+        <section class="zine-grid">
+
+            <a href="/archive/zine/the-kursk" class="zine-card">
+                <div class="zine-cover">
+                    <img
+                        src="/images/zines/the-kursk-cover.jpg"
+                        alt="The Kursk Zine Cover"
+                    />
+                </div>
+
+                <div class="zine-info">
+                    <span>01 / BAND PROFILE</span>
+                    <h2>THE KURSK</h2>
+                </div>
+            </a>
+
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .zine-page {
+        min-height: calc(100vh - 80px);
+        padding: 100px 5%;
+    }
+
+    .zine-heading span {
+        color: var(--color-acid);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+    }
+
+    .zine-heading h1 {
+        margin-top: 16px;
+        font-size: clamp(3.5rem, 10vw, 8rem);
+        font-weight: 900;
+        letter-spacing: -0.08em;
+        line-height: 0.9;
+    }
+
+    .zine-heading p {
+        max-width: 500px;
+        margin-top: 24px;
+        color: #aaa;
+        font-size: 1rem;
+        line-height: 1.8;
+        letter-spacing: 0;
+    }
+
+    .zine-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px 24px;
+        margin-top: 100px;
+    }
+
+    .zine-card {
+        display: block;
+        min-width: 0;
+    }
+
+    .zine-cover {
+        overflow: hidden;
+        background: #151515;
+    }
+
+    .zine-cover img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .zine-card:hover .zine-cover img {
+        transform: scale(1.04);
+    }
+
+    .zine-info {
+        padding-top: 20px;
+    }
+
+    .zine-info span {
+        color: var(--color-acid);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+
+    .zine-info h2 {
+        margin-top: 10px;
+        font-size: 1.8rem;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+    }
+
+    @media (max-width: 768px) {
+        .zine-page {
+            padding: 70px 6%;
+        }
+
+        .zine-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px 16px;
+            margin-top: 60px;
+        }
+
+        .zine-info h2 {
+            font-size: 1.3rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .zine-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

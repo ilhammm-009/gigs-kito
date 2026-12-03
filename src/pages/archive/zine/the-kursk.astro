@@ -1,0 +1,147 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+
+---
+
+<Layout>
+    <Navbar />
+
+    <main class="detail-page">
+        <div class="band-cover">
+            <img
+                src="/images/zines/the-kursk-cover.jpg"
+                alt="The Kursk Zine Cover"
+            />
+        </div>
+
+        <div class="band-info">
+            <span class="category">BAND PROFILE / BENGKULU</span>
+
+            <h1>THE KURSK</h1>
+
+            <h2>Alternative Rock from Bengkulu</h2>
+
+            <p>
+                The Kursk merupakan band alternative rock asal Bengkulu
+                yang hadir dengan karakter musik dan perjalanan mereka
+                sendiri. Melalui karya dan berbagai penampilan,
+                The Kursk menjadi bagian dari perkembangan skena musik
+                independen di Bengkulu.
+            </p>
+
+            <a
+                href="https://www.instagram.com/p/DgWtB15oEfM/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="read-button"
+            >
+                READ ZINE ↗
+            </a>
+        </div>
+    </main>
+</Layout>
+
+<style>
+    .detail-page {
+        min-height: calc(100vh - 80px);
+        padding: 100px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 80px;
+    }
+
+    .band-cover {
+        width: 100%;
+        max-width: 480px;
+        flex-shrink: 0;
+    }
+
+    .band-cover img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .band-info {
+        width: 100%;
+        max-width: 550px;
+    }
+
+    .category {
+        color: var(--color-acid);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+    }
+
+    .band-info h1 {
+        margin-top: 16px;
+        font-size: clamp(3rem, 7vw, 6rem);
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        line-height: 0.95;
+    }
+
+    .band-info h2 {
+        margin-top: 16px;
+        color: #aaa;
+        font-size: 0.9rem;
+        font-weight: 400;
+    }
+
+    .band-info p {
+        margin-top: 32px;
+        color: var(--color-white);
+        font-size: 1rem;
+        line-height: 1.9;
+        font-weight: 400;
+        letter-spacing: 0;
+    }
+
+    .read-button {
+        display: inline-block;
+        margin-top: 40px;
+        padding: 16px 24px;
+        background: var(--color-acid);
+        color: var(--color-black);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        transition: 0.2s ease;
+    }
+
+    .read-button:hover {
+        background: var(--color-white);
+    }
+    @media (max-width: 768px) {
+    .detail-page {
+        min-height: auto;
+        padding: 60px 6%;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .band-cover {
+        max-width: 100%;
+    }
+
+    .band-info {
+        max-width: 100%;
+    }
+
+    .band-info h1 {
+        font-size: clamp(3rem, 12vw, 5rem);
+    }
+
+    .band-info p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    .read-button {
+        margin-top: 30px;
+    }
+}
+</style>

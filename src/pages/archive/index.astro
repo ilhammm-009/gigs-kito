@@ -1,0 +1,152 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+---
+
+<Layout>
+    <Navbar />
+
+    <main class="archive-page">
+        <section class="archive-heading">
+            <span>GIGS KITO / DOCUMENTATION</span>
+            <h1>THE ARCHIVE</h1>
+            <p>
+                A collection of sounds, images, events, and stories
+                from the independent music scene.
+            </p>
+        </section>
+
+        <section class="archive-categories">
+
+            <a href="/archive/zine" class="category-card">
+                <span class="category-number">01 / PUBLICATION</span>
+                <h2>ZINE <span>↗</span></h2>
+                <p>Band profiles, stories, and independent music publications.</p>
+            </a>
+
+            <a href="/archive/coming-show" class="category-card">
+                <span class="category-number">02 / EVENTS</span>
+                <h2>COMING SHOW <span>↗</span></h2>
+                <p>Upcoming gigs, music events, and local performances.</p>
+            </a>
+
+            <a href="/archive/photo" class="category-card">
+                <span class="category-number">03 / DOCUMENTATION</span>
+                <h2>PHOTO <span>↗</span></h2>
+                <p>Visual documentation from gigs, musicians, and the scene.</p>
+            </a>
+
+            <a href="/archive/media-partner" class="category-card">
+                <span class="category-number">04 / COLLABORATION</span>
+                <h2>MEDIA PARTNER <span>↗</span></h2>
+                <p>Event posters and collaborations with music communities.</p>
+            </a>
+
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .archive-page {
+        min-height: calc(100vh - 80px);
+        padding: 100px 5%;
+    }
+
+    .archive-heading span {
+        color: var(--color-acid);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+    }
+
+    .archive-heading h1 {
+        margin-top: 16px;
+        font-size: clamp(4rem, 12vw, 9rem);
+        font-weight: 900;
+        letter-spacing: -0.08em;
+        line-height: 0.9;
+    }
+
+    .archive-heading p {
+        max-width: 500px;
+        margin-top: 24px;
+        color: #aaa;
+        font-size: 1rem;
+        line-height: 1.8;
+        letter-spacing: 0;
+    }
+
+    .archive-categories {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 100px;
+        border-top: 1px solid #333;
+    }
+
+    .category-card {
+        min-height: 230px;
+        padding: 35px 30px;
+        border-bottom: 1px solid #333;
+        transition: background 0.3s ease;
+    }
+
+    .category-card:nth-child(odd) {
+        border-right: 1px solid #333;
+    }
+
+    .category-card:hover {
+        background: #151515;
+    }
+
+    .category-number {
+        color: var(--color-acid);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+
+    .category-card h2 {
+        margin-top: 35px;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        font-weight: 900;
+        letter-spacing: -0.06em;
+    }
+
+    .category-card h2 span {
+        color: var(--color-acid);
+        font-size: 0.6em;
+    }
+
+    .category-card p {
+        max-width: 350px;
+        margin-top: 12px;
+        color: #999;
+        font-size: 0.85rem;
+        line-height: 1.7;
+        letter-spacing: 0;
+    }
+
+    @media (max-width: 768px) {
+        .archive-page {
+            padding: 70px 6%;
+        }
+
+        .archive-categories {
+            grid-template-columns: 1fr;
+            margin-top: 60px;
+        }
+
+        .category-card {
+            min-height: 190px;
+            padding: 30px 10px;
+        }
+
+        .category-card:nth-child(odd) {
+            border-right: none;
+        }
+
+        .category-card h2 {
+            font-size: 2.5rem;
+        }
+    }
+</style>

@@ -1,0 +1,75 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+---
+
+<Layout>
+    <Navbar />
+
+    <main class="event-detail">
+        <div class="event-poster">
+            <img
+                src="/images/events/rockultura-2027.jpg"
+                alt="Rockultura 2027 Event Poster"
+            />
+        </div>
+
+        <div class="event-action">
+            <a
+                href="https://www.instagram.com/p/DgZXRS3m3vP/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="check-button"
+            >
+                CHECK EVENT ↗
+            </a>
+        </div>
+    </main>
+</Layout>
+
+<style>
+    .event-detail {
+        min-height: calc(100vh - 80px);
+        padding: 100px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 60px;
+    }
+
+    .event-poster {
+        width: 100%;
+        max-width: 480px;
+    }
+
+    .event-poster img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .check-button {
+        display: inline-block;
+        padding: 16px 24px;
+        background: var(--color-acid);
+        color: var(--color-black);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        transition: 0.2s ease;
+    }
+
+    .check-button:hover {
+        background: var(--color-white);
+    }
+
+    @media (max-width: 768px) {
+        .event-detail {
+            min-height: auto;
+            padding: 60px 6%;
+            flex-direction: column;
+            gap: 30px;
+        }
+    }
+</style>

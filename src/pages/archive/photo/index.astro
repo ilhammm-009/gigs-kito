@@ -1,0 +1,190 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+
+const photos = [
+    '/images/photos/photo-01.jpg',
+    '/images/photos/photo-02.jpg',
+    '/images/photos/photo-03.jpg',
+];
+---
+
+<Layout>
+    <Navbar />
+
+    <main class="photo-page">
+        <section class="photo-heading">
+            <span>ARCHIVE / DOCUMENTATION</span>
+            <h1>PHOTO ARCHIVE</h1>
+            <p>
+                Capturing moments, sounds, and stories from the
+                independent music scene.
+            </p>
+        </section>
+
+        <section class="photo-grid">
+            {photos.map((photo, index) => (
+                <button
+                    class="photo-card"
+                    data-photo={photo}
+                    aria-label={`View photo ${index + 1}`}
+                >
+                    <img src={photo} alt={`Gigs Kito documentation ${index + 1}`} />
+                </button>
+            ))}
+        </section>
+    </main>
+
+    <dialog id="photo-lightbox">
+        <button class="close-button" aria-label="Close photo">✕</button>
+        <img id="lightbox-image" src="" alt="Photo preview" />
+    </dialog>
+</Layout>
+
+<script>
+    const lightbox = document.querySelector<HTMLDialogElement>('#photo-lightbox');
+    const lightboxImage = document.querySelector<HTMLImageElement>('#lightbox-image');
+    const closeButton = document.querySelector<HTMLButtonElement>('.close-button');
+
+    document.querySelectorAll<HTMLButtonElement>('.photo-card').forEach((card) => {
+        card.addEventListener('click', () => {
+            const photo = card.dataset.photo;
+
+            if (photo && lightbox && lightboxImage) {
+                lightboxImage.src = photo;
+                lightbox.showModal();
+            }
+        });
+    });
+
+    closeButton?.addEventListener('click', () => {
+        lightbox?.close();
+    });
+
+    lightbox?.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+            lightbox.close();
+        }
+    });
+</script>
+
+<style>
+    .photo-page {
+        min-height: calc(100vh - 80px);
+        padding: 100px 5%;
+    }
+
+    .photo-heading span {
+        color: var(--color-acid);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+    }
+
+    .photo-heading h1 {
+        margin-top: 16px;
+        font-size: clamp(3.5rem, 10vw, 8rem);
+        font-weight: 900;
+        letter-spacing: -0.08em;
+        line-height: 0.9;
+    }
+
+    .photo-heading p {
+        max-width: 500px;
+        margin-top: 24px;
+        color: #aaa;
+        font-size: 1rem;
+        line-height: 1.8;
+        letter-spacing: 0;
+    }
+
+    .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 100px;
+    }
+
+    .photo-card {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: none;
+        background: #151515;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    .photo-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover img {
+        transform: scale(1.04);
+    }
+
+    #photo-lightbox {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 50px;
+        border: none;
+        background: rgba(0, 0, 0, 0.95);
+        align-items: center;
+        justify-content: center;
+    }
+
+    #photo-lightbox[open] {
+        display: flex;
+    }
+
+    #photo-lightbox::backdrop {
+        background: rgba(0, 0, 0, 0.95);
+    }
+
+    #lightbox-image {
+        max-width: 100%;
+        max-height: 85vh;
+        object-fit: contain;
+    }
+
+    .close-button {
+        position: absolute;
+        top: 25px;
+        right: 35px;
+        border: none;
+        background: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+        .photo-page {
+            padding: 70px 6%;
+        }
+
+        .photo-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 60px;
+        }
+
+        #photo-lightbox {
+            padding: 20px;
+        }
+
+        .close-button {
+            top: 15px;
+            right: 20px;
+        }
+    }
+</style>

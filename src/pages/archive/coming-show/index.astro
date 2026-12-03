@@ -1,0 +1,133 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+---
+
+<Layout>
+    <Navbar />
+
+    <main class="show-page">
+        <section class="show-heading">
+            <span>ARCHIVE / EVENTS</span>
+            <h1>COMING SHOW</h1>
+            <p>
+                Upcoming gigs, music events, and live performances
+                from the independent music scene.
+            </p>
+        </section>
+
+       <section class="show-grid">
+    <a href="/archive/coming-show/rockultura-2027" class="show-card">
+        <div class="show-poster">
+            <img
+                src="/images/events/rockultura-2027.jpg"
+                alt="Rockultura 2027 Event Poster"
+            />
+        </div>
+
+        <div class="show-info">
+            <span>01 / EVENT DOCUMENTATION</span>
+            <h2>ROCKULTURA 2027</h2>
+        </div>
+    </a>
+</section>
+    </main>
+</Layout>
+
+<style>
+    .show-page {
+        min-height: calc(100vh - 80px);
+        padding: 100px 5%;
+    }
+
+    .show-heading span {
+        color: var(--color-acid);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+    }
+
+    .show-heading h1 {
+        margin-top: 16px;
+        font-size: clamp(3.5rem, 10vw, 8rem);
+        font-weight: 900;
+        letter-spacing: -0.08em;
+        line-height: 0.9;
+    }
+
+    .show-heading p {
+        max-width: 500px;
+        margin-top: 24px;
+        color: #aaa;
+        font-size: 1rem;
+        line-height: 1.8;
+        letter-spacing: 0;
+    }
+
+    .show-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px 24px;
+        margin-top: 100px;
+    }
+
+    .show-card {
+        min-width: 0;
+    }
+
+    .show-poster {
+        aspect-ratio: 3 / 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #151515;
+        border: 1px solid #333;
+    }
+
+    .show-poster span {
+        color: #666;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+    }
+
+    .show-info {
+        padding-top: 20px;
+    }
+
+    .show-info span {
+        color: var(--color-acid);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+
+    .show-info h2 {
+        margin-top: 10px;
+        font-size: 1.8rem;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+    }
+
+    @media (max-width: 768px) {
+        .show-page {
+            padding: 70px 6%;
+        }
+
+        .show-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px 16px;
+            margin-top: 60px;
+        }
+
+        .show-info h2 {
+            font-size: 1.3rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .show-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

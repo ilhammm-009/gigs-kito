@@ -1,0 +1,106 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+---
+
+<Layout>
+    <Navbar />
+
+    <main class="partner-page">
+        <section class="partner-heading">
+            <span>ARCHIVE / COLLABORATION</span>
+            <h1>MEDIA PARTNER</h1>
+            <p>
+                A collection of events, collaborations, and
+                partnerships with independent music communities.
+            </p>
+        </section>
+
+        <section class="partner-content">
+            <div class="empty-state">
+                <span>GIGS KITO / COLLABORATION ARCHIVE</span>
+                <h2>MORE COLLABORATIONS COMING SOON</h2>
+                <p>
+                    Posters and documentation from our media partnerships
+                    will be collected here.
+                </p>
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .partner-page {
+        min-height: calc(100vh - 80px);
+        padding: 100px 5%;
+    }
+
+    .partner-heading span {
+        color: var(--color-acid);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+    }
+
+    .partner-heading h1 {
+        margin-top: 16px;
+        font-size: clamp(3.5rem, 10vw, 8rem);
+        font-weight: 900;
+        letter-spacing: -0.08em;
+        line-height: 0.9;
+    }
+
+    .partner-heading p {
+        max-width: 500px;
+        margin-top: 24px;
+        color: #aaa;
+        font-size: 1rem;
+        line-height: 1.8;
+        letter-spacing: 0;
+    }
+
+    .partner-content {
+        margin-top: 100px;
+        border-top: 1px solid #333;
+    }
+
+    .empty-state {
+        padding: 80px 20px;
+        text-align: center;
+    }
+
+    .empty-state span {
+        color: var(--color-acid);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+    }
+
+    .empty-state h2 {
+        margin-top: 24px;
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 900;
+        letter-spacing: -0.06em;
+    }
+
+    .empty-state p {
+        margin-top: 16px;
+        color: #999;
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+        .partner-page {
+            padding: 70px 6%;
+        }
+
+        .partner-content {
+            margin-top: 60px;
+        }
+
+        .empty-state {
+            padding: 60px 10px;
+        }
+    }
+</style>

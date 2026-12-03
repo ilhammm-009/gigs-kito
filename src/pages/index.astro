@@ -1,11 +1,205 @@
+?variant="standard" title="Homepage Gigs Kito — index.astro" id="83162"
+```astro
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navbar from '../components/Navbar.astro';
 ---
 
 <Layout>
-	<Welcome />
+    <Navbar />
+
+    <!-- HERO SECTION -->
+    <main class="hero">
+        <img
+            src="/images/gigs-kito-logo.webp"
+            alt="Gigs Kito — Powered by Sound"
+            class="hero-logo"
+        />
+
+        <div class="hero-description">
+            <p id="about">
+                Gigs Kito adalah media musik independen yang berangkat dari
+                Bengkulu, dengan fokus pada eksplorasi, dokumentasi, dan publikasi
+                perkembangan musik, khususnya di skena lokal. Kami hadir sebagai
+                ruang untuk mengenalkan suara, karya, dan cerita dari para musisi
+                serta pelaku musik yang membentuk ekosistem musik independen.
+            </p>
+
+            <p>
+                Melalui zine, artikel, dokumentasi, dan informasi seputar
+                pertunjukan musik, Gigs Kito berupaya mengarsipkan berbagai
+                perjalanan dan dinamika skena. Setiap karya dan cerita menjadi
+                bagian dari dokumentasi yang memperlihatkan bagaimana musik terus
+                tumbuh, bergerak, dan menemukan pendengarnya.
+            </p>
+
+            <p>
+                Lebih dari sekadar media publikasi, Gigs Kito ingin menjadi ruang
+                yang menghubungkan musisi, komunitas, dan pendengar. Merawat cerita
+                yang mungkin luput dari perhatian, memperluas jangkauan karya lokal,
+                serta membawa semangat skena musik Bengkulu menuju ruang yang lebih
+                luas.
+            </p>
+        </div>
+    </main>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+    <div class="contact-content">
+        <span class="section-label">GET IN TOUCH</span>
+
+        <h2>CONTACT &<br />COLLABORATION</h2>
+
+        <p>
+            For news, zine submissions, event releases, media partnerships,
+            and other collaboration inquiries, feel free to reach out to
+            Gigs Kito through our channels below.
+        </p>
+
+        <div class="contact-links">
+            <a href="https://wa.me/6282289104292" target="_blank" rel="noopener noreferrer">
+                WHATSAPP <span>↗</span>
+            </a>
+
+            <a href="https://www.instagram.com/gigskito/" target="_blank" rel="noopener noreferrer">
+                INSTAGRAM <span>↗</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@gigs.kito" target="_blank" rel="noopener noreferrer">
+                TIKTOK <span>↗</span>
+            </a>
+
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gigskito@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+            >   EMAIL <span>↗</span>
+
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ARCHIVE SECTION -->
+<section class="archive-preview">
+    <div class="section-heading">
+        <span>PUBLICATIONS</span>
+
+        <h2>FROM THE ARCHIVE</h2>
+
+        <p>
+            Stories, sounds, and documentations from the independent music scene.
+        </p>
+    </div>
+
+    <div class="archive-grid">
+
+            <!-- ZINE -->
+<a href="/archive/zine" class="archive-card">
+    <img
+        src="/images/home/zine-cover.jpg"
+        alt="Zine Archive Cover"
+    />
+    <div class="card-info">
+        <span>01 / PUBLICATION</span>
+        <h3>ZINE</h3>
+    </div>
+</a>
+
+<!-- COMING SHOW -->
+<a href="/archive/coming-show" class="archive-card">
+    <img
+        src="/images/home/coming-show.jpg"
+        alt="Coming Show Archive Cover"
+    />
+    <div class="card-info">
+        <span>02 / EVENTS</span>
+        <h3>COMING SHOW</h3>
+    </div>
+</a>
+
+<!-- PHOTO -->
+<a href="/archive/photo" class="archive-card">
+    <img
+        src="/images/home/photo-cover.jpg"
+        alt="Photo Archive Cover"
+    />
+    <div class="card-info">
+        <span>03 / DOCUMENTATION</span>
+        <h3>PHOTO</h3>
+    </div>
+</a>
+
+            <!-- MEDIA PARTNER -->
+            <a href="/archive/media-partner" class="archive-card">
+                <div class="archive-placeholder">
+                    <span>MEDIA PARTNER</span>
+                </div>
+                <div class="card-info">
+                    <span>04 / COLLABORATION</span>
+                    <h3>MEDIA PARTNER</h3>
+                </div>
+            </a>
+
+        </div>
+
+        <a href="/archive" class="archive-link">EXPLORE FULL ARCHIVE →</a>
+    </section>
+	    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+    <img
+        src="/images/logo-banner-transaparn.webp"
+        alt="Gigs Kito — Powered by Sound"
+        class="footer-logo"
+    />
+
+                <p>
+                    Independent Music Media<br />
+                    Based in Bengkulu, Indonesia.
+                </p>
+
+            
+            </div>
+
+            <div class="footer-navigation">
+                <span class="footer-label">EXPLORE</span>
+
+                <a href="/archive">ARCHIVE</a>
+                <a href="/about">ABOUT</a>
+                <a href="/contact">CONTACT</a>
+            </div>
+
+            <div class="footer-social">
+                <span class="footer-label">FOLLOW US</span>
+
+                <a href="https://www.instagram.com/gigskito/" target="_blank" rel="noopener noreferrer">
+                    INSTAGRAM ↗
+                </a>
+
+                <a href="https://www.tiktok.com/@gigs.kito" target="_blank" rel="noopener noreferrer">
+                    TIKTOK ↗
+                </a>
+
+                <a href="https://wa.me/6282289104292" target="_blank" rel="noopener noreferrer">
+                    WHATSAPP ↗
+                </a>
+
+                <a href="mailto:gigskito@gmail.com">
+                    EMAIL ↗
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 GIGS KITO. ALL RIGHTS RESERVED.</span>
+            <span>MADE WITH INDEPENDENT SPIRIT.</span>
+        </div>
+
+    </footer>
 </Layout>
+</Layout>
+```

@@ -1,0 +1,56 @@
+<header class="navbar">
+    <a href="/" class="nav-brand">
+        <img src="/images/gigs-kito-logo.webp" alt="Gigs Kito" />
+    </a>
+
+    <nav class="nav-menu">
+    <a href="/archive">ARCHIVE</a>
+    <a href="/#about">ABOUT</a>
+    <a href="/#contact">CONTACT</a>
+</nav>
+</header>
+
+<style>
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        height: 80px;
+        padding: 0 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--color-black);
+    }
+
+    .nav-brand {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .nav-brand img {
+        display: block;
+        height: 42px;
+        width: auto;
+        max-width: 65px;
+        object-fit: contain;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 32px;
+    }
+
+    .nav-menu a {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+        color: var(--color-acid);
+    }
+</style>
