@@ -1,12 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
-
-const photos = [
-    '/images/photos/photo-01.jpg',
-    '/images/photos/photo-02.jpg',
-    '/images/photos/photo-03.jpg',
-];
+import photos from '../../../data/photos.json';
 ---
 
 <Layout>
@@ -26,10 +21,13 @@ const photos = [
             {photos.map((photo, index) => (
                 <button
                     class="photo-card"
-                    data-photo={photo}
+                    data-photo={photo.image}
                     aria-label={`View photo ${index + 1}`}
                 >
-                    <img src={photo} alt={`Gigs Kito documentation ${index + 1}`} />
+                    <img
+                        src={photo.image}
+                        alt={photo.alt}
+                    />
                 </button>
             ))}
         </section>

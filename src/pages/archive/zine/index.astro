@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
+import zines from '../../../data/zines.json';
 ---
 
 <Layout>
@@ -17,21 +18,21 @@ import Navbar from '../../../components/Navbar.astro';
         </section>
 
         <section class="zine-grid">
+            {zines.map((zine) => (
+                <a href={`/archive/zine/${zine.slug}`} class="zine-card">
+                    <div class="zine-cover">
+                        <img
+                            src={zine.cover}
+                            alt={`${zine.title} Zine Cover`}
+                        />
+                    </div>
 
-            <a href="/archive/zine/the-kursk" class="zine-card">
-                <div class="zine-cover">
-                    <img
-                        src="/images/zines/the-kursk-cover.jpg"
-                        alt="The Kursk Zine Cover"
-                    />
-                </div>
-
-                <div class="zine-info">
-                    <span>01 / BAND PROFILE</span>
-                    <h2>THE KURSK</h2>
-                </div>
-            </a>
-
+                    <div class="zine-info">
+                        <span>{zine.category}</span>
+                        <h2>{zine.title}</h2>
+                    </div>
+                </a>
+            ))}
         </section>
     </main>
 </Layout>

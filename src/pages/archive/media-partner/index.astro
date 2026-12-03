@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
+import partners from '../../../data/media-partners.json';
 ---
 
 <Layout>
@@ -17,14 +18,39 @@ import Navbar from '../../../components/Navbar.astro';
         </section>
 
         <section class="partner-content">
-            <div class="empty-state">
-                <span>GIGS KITO / COLLABORATION ARCHIVE</span>
-                <h2>MORE COLLABORATIONS COMING SOON</h2>
-                <p>
-                    Posters and documentation from our media partnerships
-                    will be collected here.
-                </p>
-            </div>
+            {partners.length > 0 ? (
+                <div class="partner-grid">
+                    {partners.map((partner) => (
+                        <a
+                            href={partner.eventLink}
+                            class="partner-card"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <div class="partner-poster">
+                                <img
+                                    src={partner.poster}
+                                    alt={`${partner.title} Event Poster`}
+                                />
+                            </div>
+
+                            <div class="partner-info">
+                                <span>MEDIA PARTNERSHIP</span>
+                                <h2>{partner.title}</h2>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            ) : (
+                <div class="empty-state">
+                    <span>GIGS KITO / COLLABORATION ARCHIVE</span>
+                    <h2>MORE COLLABORATIONS COMING SOON</h2>
+                    <p>
+                        Posters and documentation from our media partnerships
+                        will be collected here.
+                    </p>
+                </div>
+            )}
         </section>
     </main>
 </Layout>
@@ -64,6 +90,54 @@ import Navbar from '../../../components/Navbar.astro';
         border-top: 1px solid #333;
     }
 
+    .partner-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px 24px;
+        padding-top: 40px;
+    }
+
+    .partner-card {
+        display: block;
+        min-width: 0;
+    }
+
+    .partner-poster {
+        aspect-ratio: 3 / 4;
+        overflow: hidden;
+        background: #151515;
+        border: 1px solid #333;
+    }
+
+    .partner-poster img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .partner-card:hover .partner-poster img {
+        transform: scale(1.04);
+    }
+
+    .partner-info {
+        padding-top: 20px;
+    }
+
+    .partner-info span {
+        color: var(--color-acid);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+
+    .partner-info h2 {
+        margin-top: 10px;
+        font-size: 1.8rem;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+    }
+
     .empty-state {
         padding: 80px 20px;
         text-align: center;
@@ -99,8 +173,23 @@ import Navbar from '../../../components/Navbar.astro';
             margin-top: 60px;
         }
 
+        .partner-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px 16px;
+        }
+
+        .partner-info h2 {
+            font-size: 1.3rem;
+        }
+
         .empty-state {
             padding: 60px 10px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .partner-grid {
+            grid-template-columns: 1fr;
         }
     }
 </style>
