@@ -17,6 +17,13 @@ const { show } = Astro.props;
     <Navbar />
 
     <main class="event-detail">
+
+        <div class="detail-actions">
+            <button type="button" class="back-button">
+                ← BACK
+            </button>
+        </div>
+
         <div class="event-poster">
             <img
                 src={show.poster}
@@ -39,14 +46,56 @@ const { show } = Astro.props;
     </main>
 </Layout>
 
+<script>
+    const backButton = document.querySelector<HTMLButtonElement>('.back-button');
+
+    backButton?.addEventListener('click', () => {
+        const previousPage = document.referrer;
+
+        if (previousPage && new URL(previousPage).origin === window.location.origin) {
+            window.history.back();
+        } else {
+            window.location.href = '/archive/coming-show/';
+        }
+    });
+</script>
+
 <style>
     .event-detail {
+        position: relative;
         min-height: calc(100vh - 80px);
         padding: 100px 5%;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 60px;
+    }
+
+    .detail-actions {
+        position: absolute;
+        top: 30px;
+        right: 5%;
+        z-index: 5;
+    }
+
+    .back-button {
+        display: inline-block;
+        padding: 10px 16px;
+        border: 1px solid var(--color-white);
+        background: transparent;
+        color: var(--color-white);
+        font-family: inherit;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .back-button:hover {
+        background: var(--color-acid);
+        border-color: var(--color-acid);
+        color: var(--color-black);
     }
 
     .event-poster {
@@ -79,9 +128,14 @@ const { show } = Astro.props;
     @media (max-width: 768px) {
         .event-detail {
             min-height: auto;
-            padding: 60px 6%;
+            padding: 90px 6% 60px;
             flex-direction: column;
             gap: 30px;
+        }
+
+        .detail-actions {
+            top: 20px;
+            right: 6%;
         }
     }
 </style>

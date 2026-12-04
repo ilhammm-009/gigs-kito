@@ -17,6 +17,13 @@ const { zine } = Astro.props;
     <Navbar />
 
     <main class="detail-page">
+
+        <div class="detail-actions">
+            <button type="button" class="back-button">
+                ← BACK
+            </button>
+        </div>
+
         <div class="band-cover">
             <img
                 src={zine.cover}
@@ -44,17 +51,62 @@ const { zine } = Astro.props;
                 </a>
             )}
         </div>
+
     </main>
 </Layout>
 
+<script>
+    const backButton = document.querySelector<HTMLButtonElement>('.back-button');
+
+    backButton?.addEventListener('click', () => {
+        const previousPage = document.referrer;
+
+        if (previousPage && new URL(previousPage).origin === window.location.origin) {
+            window.history.back();
+        } else {
+            window.location.href = '/archive/zine/';
+        }
+    });
+</script>
+
 <style>
     .detail-page {
+        position: relative;
         min-height: calc(100vh - 80px);
         padding: 100px 5%;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 80px;
+    }
+
+    .detail-actions {
+        position: absolute;
+        top: 30px;
+        right: 5%;
+        display: flex;
+        align-items: center;
+        z-index: 5;
+    }
+
+    .back-button {
+        display: inline-block;
+        padding: 10px 16px;
+        border: 1px solid var(--color-white);
+        background: transparent;
+        color: var(--color-white);
+        font-family: inherit;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .back-button:hover {
+        background: var(--color-acid);
+        border-color: var(--color-acid);
+        color: var(--color-black);
     }
 
     .band-cover {
@@ -124,9 +176,14 @@ const { zine } = Astro.props;
     @media (max-width: 768px) {
         .detail-page {
             min-height: auto;
-            padding: 60px 6%;
+            padding: 90px 6% 60px;
             flex-direction: column;
             gap: 40px;
+        }
+
+        .detail-actions {
+            top: 20px;
+            right: 6%;
         }
 
         .band-cover {

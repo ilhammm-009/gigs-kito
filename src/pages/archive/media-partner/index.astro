@@ -8,6 +8,13 @@ import partners from '../../../data/media-partners.json';
     <Navbar />
 
     <main class="partner-page">
+
+        <div class="collection-actions">
+            <button type="button" class="back-button">
+                ← BACK
+            </button>
+        </div>
+
         <section class="partner-heading">
             <span>ARCHIVE / COLLABORATION</span>
             <h1>MEDIA PARTNER</h1>
@@ -53,10 +60,52 @@ import partners from '../../../data/media-partners.json';
     </main>
 </Layout>
 
+<script>
+    const backButton = document.querySelector<HTMLButtonElement>('.back-button');
+
+    backButton?.addEventListener('click', () => {
+        const previousPage = document.referrer;
+
+        if (previousPage && new URL(previousPage).origin === window.location.origin) {
+            window.history.back();
+        } else {
+            window.location.href = '/archive/';
+        }
+    });
+</script>
+
 <style>
     .partner-page {
+        position: relative;
         min-height: calc(100vh - 80px);
         padding: 100px 5%;
+    }
+
+    .collection-actions {
+        position: absolute;
+        top: 30px;
+        right: 5%;
+        z-index: 5;
+    }
+
+    .back-button {
+        display: inline-block;
+        padding: 10px 16px;
+        border: 1px solid var(--color-white);
+        background: transparent;
+        color: var(--color-white);
+        font-family: inherit;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .back-button:hover {
+        background: var(--color-acid);
+        border-color: var(--color-acid);
+        color: var(--color-black);
     }
 
     .partner-heading span {
@@ -164,7 +213,12 @@ import partners from '../../../data/media-partners.json';
 
     @media (max-width: 768px) {
         .partner-page {
-            padding: 70px 6%;
+            padding: 90px 6% 70px;
+        }
+
+        .collection-actions {
+            top: 20px;
+            right: 6%;
         }
 
         .partner-content {

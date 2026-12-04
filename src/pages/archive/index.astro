@@ -7,6 +7,13 @@ import Navbar from '../../components/Navbar.astro';
     <Navbar />
 
     <main class="archive-page">
+
+        <div class="archive-actions">
+            <button type="button" class="back-button">
+                ← BACK
+            </button>
+        </div>
+
         <section class="archive-heading">
             <span>GIGS KITO / DOCUMENTATION</span>
             <h1>THE ARCHIVE</h1>
@@ -46,10 +53,52 @@ import Navbar from '../../components/Navbar.astro';
     </main>
 </Layout>
 
+<script>
+    const backButton = document.querySelector<HTMLButtonElement>('.back-button');
+
+    backButton?.addEventListener('click', () => {
+        const previousPage = document.referrer;
+
+        if (previousPage && new URL(previousPage).origin === window.location.origin) {
+            window.history.back();
+        } else {
+            window.location.href = '/';
+        }
+    });
+</script>
+
 <style>
     .archive-page {
+        position: relative;
         min-height: calc(100vh - 80px);
         padding: 100px 5%;
+    }
+
+    .archive-actions {
+        position: absolute;
+        top: 30px;
+        right: 5%;
+        z-index: 5;
+    }
+
+    .back-button {
+        display: inline-block;
+        padding: 10px 16px;
+        border: 1px solid var(--color-white);
+        background: transparent;
+        color: var(--color-white);
+        font-family: inherit;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .back-button:hover {
+        background: var(--color-acid);
+        border-color: var(--color-acid);
+        color: var(--color-black);
     }
 
     .archive-heading span {
@@ -128,7 +177,12 @@ import Navbar from '../../components/Navbar.astro';
 
     @media (max-width: 768px) {
         .archive-page {
-            padding: 70px 6%;
+            padding: 90px 6% 70px;
+        }
+
+        .archive-actions {
+            top: 20px;
+            right: 6%;
         }
 
         .archive-categories {
