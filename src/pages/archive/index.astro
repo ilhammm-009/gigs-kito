@@ -1,3 +1,4 @@
+```astro
 ---
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
@@ -54,17 +55,131 @@ import Navbar from '../../components/Navbar.astro';
 </Layout>
 
 <script>
-    const backButton = document.querySelector<HTMLButtonElement>('.back-button');
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    import { animate, hover } from 'motion';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    // BACK BUTTON
+    const backButton = document.querySelector<HTMLButtonElement>(
+        '.back-button'
+    );
 
     backButton?.addEventListener('click', () => {
         const previousPage = document.referrer;
 
-        if (previousPage && new URL(previousPage).origin === window.location.origin) {
+        if (
+            previousPage &&
+            new URL(previousPage).origin === window.location.origin
+        ) {
             window.history.back();
         } else {
             window.location.href = '/';
         }
     });
+
+    if (!prefersReducedMotion.matches) {
+
+        // PAGE INTRO ANIMATION
+        const introTimeline = gsap.timeline({
+            defaults: {
+                ease: 'power3.out',
+            },
+        });
+
+        // BACK BUTTON
+        introTimeline.from('.back-button', {
+            opacity: 0,
+            y: -12,
+            duration: 0.6,
+        });
+
+        // ARCHIVE HEADING
+        introTimeline.from(
+            '.archive-heading span',
+            {
+                opacity: 0,
+                y: 20,
+                duration: 0.6,
+            },
+            '-=0.3'
+        );
+
+        introTimeline.from(
+            '.archive-heading h1',
+            {
+                opacity: 0,
+                y: 45,
+                duration: 1,
+            },
+            '-=0.25'
+        );
+
+        introTimeline.from(
+            '.archive-heading p',
+            {
+                opacity: 0,
+                y: 25,
+                duration: 0.7,
+            },
+            '-=0.5'
+        );
+
+        // CATEGORY CARDS ANIMATION
+        gsap.from('.category-card', {
+            scrollTrigger: {
+                trigger: '.archive-categories',
+                start: 'top 85%',
+                once: true,
+            },
+            opacity: 0,
+            y: 40,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform',
+        });
+
+        // MOTION HOVER INTERACTION
+        const categoryCards = document.querySelectorAll<HTMLElement>(
+            '.category-card'
+        );
+
+        categoryCards.forEach((card) => {
+            hover(card, () => {
+                const animation = animate(
+                    card,
+                    {
+                        scale: 1.015,
+                    },
+                    {
+                        duration: 0.25,
+                        ease: 'easeOut',
+                    }
+                );
+
+                return () => {
+                    animation.stop();
+
+                    animate(
+                        card,
+                        {
+                            scale: 1,
+                        },
+                        {
+                            duration: 0.25,
+                            ease: 'easeOut',
+                        }
+                    );
+                };
+            });
+        });
+    }
 </script>
 
 <style>
@@ -137,6 +252,7 @@ import Navbar from '../../components/Navbar.astro';
         padding: 35px 30px;
         border-bottom: 1px solid #333;
         transition: background 0.3s ease;
+        transform-origin: center;
     }
 
     .category-card:nth-child(odd) {
@@ -164,6 +280,12 @@ import Navbar from '../../components/Navbar.astro';
     .category-card h2 span {
         color: var(--color-acid);
         font-size: 0.6em;
+        transition: transform 0.3s ease;
+        display: inline-block;
+    }
+
+    .category-card:hover h2 span {
+        transform: translate(4px, -4px);
     }
 
     .category-card p {
@@ -204,3 +326,4 @@ import Navbar from '../../components/Navbar.astro';
         }
     }
 </style>
+```

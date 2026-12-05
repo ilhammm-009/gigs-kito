@@ -1,3 +1,4 @@
+```astro
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
@@ -47,17 +48,105 @@ const { partner } = Astro.props;
 </Layout>
 
 <script>
+    import gsap from 'gsap';
+    import { animate, hover } from 'motion';
+
+    const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    // BACK BUTTON
     const backButton = document.querySelector<HTMLButtonElement>('.back-button');
 
     backButton?.addEventListener('click', () => {
         const previousPage = document.referrer;
 
-        if (previousPage && new URL(previousPage).origin === window.location.origin) {
+        if (
+            previousPage &&
+            new URL(previousPage).origin === window.location.origin
+        ) {
             window.history.back();
         } else {
             window.location.href = '/archive/media-partner/';
         }
     });
+
+    // PAGE ANIMATIONS
+    if (!prefersReducedMotion.matches) {
+        const intro = gsap.timeline({
+            defaults: {
+                ease: 'power3.out',
+            },
+        });
+
+        intro
+            .from('.back-button', {
+                opacity: 0,
+                y: -12,
+                duration: 0.5,
+            })
+            .from(
+                '.partner-poster',
+                {
+                    opacity: 0,
+                    scale: 0.94,
+                    y: 30,
+                    duration: 0.9,
+                },
+                '-=0.15'
+            )
+            .from(
+                '.partner-poster img',
+                {
+                    scale: 1.08,
+                    duration: 1.1,
+                    ease: 'power2.out',
+                },
+                '-=0.7'
+            )
+            .from(
+                '.view-button',
+                {
+                    opacity: 0,
+                    y: 20,
+                    duration: 0.6,
+                },
+                '-=0.5'
+            );
+
+        // MOTION HOVER
+        const viewButton = document.querySelector<HTMLElement>('.view-button');
+
+        if (viewButton) {
+            hover(viewButton, () => {
+                animate(
+                    viewButton,
+                    {
+                        scale: 1.04,
+                        y: -3,
+                    },
+                    {
+                        duration: 0.2,
+                        ease: 'ease-out',
+                    }
+                );
+
+                return () => {
+                    animate(
+                        viewButton,
+                        {
+                            scale: 1,
+                            y: 0,
+                        },
+                        {
+                            duration: 0.2,
+                            ease: 'ease-out',
+                        }
+                    );
+                };
+            });
+        }
+    }
 </script>
 
 <style>
@@ -101,6 +190,7 @@ const { partner } = Astro.props;
     .partner-poster {
         width: 100%;
         max-width: 480px;
+        overflow: hidden;
     }
 
     .partner-poster img {
@@ -139,3 +229,4 @@ const { partner } = Astro.props;
         }
     }
 </style>
+```

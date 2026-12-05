@@ -1,3 +1,4 @@
+```astro
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
@@ -31,6 +32,7 @@ import shows from '../../../data/coming-shows.json';
                         <img
                             src={show.poster}
                             alt={`${show.title} Event Poster`}
+                            loading="lazy"
                         />
                     </div>
 
@@ -47,17 +49,132 @@ import shows from '../../../data/coming-shows.json';
 </Layout>
 
 <script>
-    const backButton = document.querySelector<HTMLButtonElement>('.back-button');
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    import { animate, hover } from 'motion';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    // BACK BUTTON
+    const backButton = document.querySelector<HTMLButtonElement>(
+        '.back-button'
+    );
 
     backButton?.addEventListener('click', () => {
         const previousPage = document.referrer;
 
-        if (previousPage && new URL(previousPage).origin === window.location.origin) {
+        if (
+            previousPage &&
+            new URL(previousPage).origin === window.location.origin
+        ) {
             window.history.back();
         } else {
             window.location.href = '/archive/';
         }
     });
+
+    if (!prefersReducedMotion.matches) {
+
+        // PAGE INTRO ANIMATION
+        const introTimeline = gsap.timeline({
+            defaults: {
+                ease: 'power3.out',
+            },
+        });
+
+        // BACK BUTTON
+        introTimeline.from('.back-button', {
+            opacity: 0,
+            y: -12,
+            duration: 0.6,
+        });
+
+        // COLLECTION LABEL
+        introTimeline.from(
+            '.show-heading span',
+            {
+                opacity: 0,
+                y: 20,
+                duration: 0.6,
+            },
+            '-=0.3'
+        );
+
+        // COLLECTION TITLE
+        introTimeline.from(
+            '.show-heading h1',
+            {
+                opacity: 0,
+                y: 45,
+                duration: 1,
+            },
+            '-=0.25'
+        );
+
+        // COLLECTION DESCRIPTION
+        introTimeline.from(
+            '.show-heading p',
+            {
+                opacity: 0,
+                y: 25,
+                duration: 0.7,
+            },
+            '-=0.5'
+        );
+
+        // EVENT CARDS ANIMATION
+        const showCards = document.querySelectorAll('.show-card');
+
+        if (showCards.length > 0) {
+            gsap.from(showCards, {
+                scrollTrigger: {
+                    trigger: '.show-grid',
+                    start: 'top 85%',
+                    once: true,
+                },
+                opacity: 0,
+                y: 45,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: 'power3.out',
+            });
+        }
+
+        // MOTION HOVER INTERACTION
+        document.querySelectorAll<HTMLElement>('.show-card').forEach((card) => {
+            hover(card, () => {
+                const animation = animate(
+                    card,
+                    {
+                        y: -6,
+                    },
+                    {
+                        duration: 0.25,
+                        ease: 'easeOut',
+                    }
+                );
+
+                return () => {
+                    animation.stop();
+
+                    animate(
+                        card,
+                        {
+                            y: 0,
+                        },
+                        {
+                            duration: 0.25,
+                            ease: 'easeOut',
+                        }
+                    );
+                };
+            });
+        });
+    }
 </script>
 
 <style>
@@ -126,6 +243,7 @@ import shows from '../../../data/coming-shows.json';
     }
 
     .show-card {
+        display: block;
         min-width: 0;
     }
 
@@ -140,9 +258,15 @@ import shows from '../../../data/coming-shows.json';
     }
 
     .show-poster img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .show-card:hover .show-poster img {
+        transform: scale(1.04);
     }
 
     .show-info {
@@ -190,3 +314,4 @@ import shows from '../../../data/coming-shows.json';
         }
     }
 </style>
+```

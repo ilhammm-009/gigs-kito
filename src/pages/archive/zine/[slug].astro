@@ -1,3 +1,4 @@
+```astro
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
@@ -56,17 +57,119 @@ const { zine } = Astro.props;
 </Layout>
 
 <script>
-    const backButton = document.querySelector<HTMLButtonElement>('.back-button');
+    import gsap from 'gsap';
+    import { animate, hover } from 'motion';
+
+    const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    // BACK BUTTON
+    const backButton = document.querySelector<HTMLButtonElement>(
+        '.back-button'
+    );
 
     backButton?.addEventListener('click', () => {
         const previousPage = document.referrer;
 
-        if (previousPage && new URL(previousPage).origin === window.location.origin) {
+        if (
+            previousPage &&
+            new URL(previousPage).origin === window.location.origin
+        ) {
             window.history.back();
         } else {
             window.location.href = '/archive/zine/';
         }
     });
+
+    if (!prefersReducedMotion.matches) {
+
+        // PAGE INTRO ANIMATION
+        const introTimeline = gsap.timeline({
+            defaults: {
+                ease: 'power3.out',
+            },
+        });
+
+        // BACK BUTTON
+        introTimeline.from('.back-button', {
+            opacity: 0,
+            y: -12,
+            duration: 0.6,
+        });
+
+        // ZINE COVER
+        introTimeline.from(
+            '.band-cover',
+            {
+                opacity: 0,
+                scale: 0.94,
+                y: 25,
+                duration: 1,
+            },
+            '-=0.25'
+        );
+
+        // COVER IMAGE
+        introTimeline.from(
+            '.band-cover img',
+            {
+                scale: 1.08,
+                duration: 1.2,
+                ease: 'power2.out',
+            },
+            '<'
+        );
+
+        // ZINE INFORMATION
+        introTimeline.from(
+            '.band-info > *',
+            {
+                opacity: 0,
+                y: 25,
+                duration: 0.75,
+                stagger: 0.13,
+            },
+            '-=0.65'
+        );
+
+        // MOTION HOVER - READ BUTTON
+        const readButton = document.querySelector<HTMLElement>(
+            '.read-button'
+        );
+
+        if (readButton) {
+            hover(readButton, () => {
+                const animation = animate(
+                    readButton,
+                    {
+                        scale: 1.04,
+                        y: -3,
+                    },
+                    {
+                        duration: 0.2,
+                        ease: 'easeOut',
+                    }
+                );
+
+                return () => {
+                    animation.stop();
+
+                    animate(
+                        readButton,
+                        {
+                            scale: 1,
+                            y: 0,
+                        },
+                        {
+                            duration: 0.2,
+                            ease: 'easeOut',
+                        }
+                    );
+                };
+            });
+        }
+    }
 </script>
 
 <style>
@@ -116,6 +219,7 @@ const { zine } = Astro.props;
     }
 
     .band-cover img {
+        display: block;
         width: 100%;
         height: auto;
         object-fit: cover;
@@ -166,7 +270,8 @@ const { zine } = Astro.props;
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.12em;
-        transition: 0.2s ease;
+        transition: background 0.2s ease;
+        transform-origin: center;
     }
 
     .read-button:hover {
@@ -208,3 +313,4 @@ const { zine } = Astro.props;
         }
     }
 </style>
+```
