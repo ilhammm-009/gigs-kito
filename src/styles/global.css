@@ -130,17 +130,17 @@ img {
 }
 
 .archive-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 70px;
-    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 50px 30px;
+    max-width: 900px;
+    margin: 80px auto 0;
 }
 
 .archive-card {
     display: block;
     width: 100%;
-    max-width: 480px;
+    min-width: 0;
     overflow: hidden;
 }
 
@@ -302,7 +302,8 @@ img {
     }
 
     .archive-grid {
-        gap: 50px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 15px;
         margin-top: 45px;
     }
 
@@ -311,7 +312,19 @@ img {
     }
 
     .archive-placeholder {
-        font-size: 2rem;
+        font-size: 1.2rem;
+    }
+
+    .card-info {
+        padding-top: 12px;
+    }
+
+    .card-info span {
+        font-size: 0.55rem;
+    }
+
+    .card-info h3 {
+        font-size: clamp(0.9rem, 4vw, 1.3rem);
     }
 
     .archive-link {
@@ -491,6 +504,7 @@ img {
 #contact {
     scroll-margin-top: 100px;
 }
+
 .show-card {
     display: block;
     min-width: 0;
