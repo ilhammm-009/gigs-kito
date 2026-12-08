@@ -1,6 +1,22 @@
 ---
 import '../styles/global.css';
 import 'lenis/dist/lenis.css';
+
+interface Props {
+    title?: string;
+    description?: string;
+    image?: string;
+}
+
+const {
+    title = 'Gigs Kito — Independent Music Media from Bengkulu',
+    description = 'Gigs Kito is an independent music media from Bengkulu, exploring, documenting, and publishing stories around the local music scene. Powered by Sound.',
+    image = '/images/og-image.jpg',
+} = Astro.props;
+
+const siteUrl = 'https://gigs-kito.vercel.app';
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const ogImageURL = new URL(image, siteUrl);
 ---
 
 <!doctype html>
@@ -10,16 +26,17 @@ import 'lenis/dist/lenis.css';
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
         <!-- SEO -->
-        <title>Gigs Kito — Independent Music Media from Bengkulu</title>
-        <meta
-            name="description"
-            content="Gigs Kito is an independent music media from Bengkulu, exploring, documenting, and publishing stories around the local music scene. Powered by Sound."
-        />
+        <title>{title}</title>
+        <meta name="description" content={description} />
         <meta name="author" content="Gigs Kito" />
         <meta name="theme-color" content="#0a0a0a" />
+        <link rel="canonical" href={canonicalURL.href} />
 
         <!-- GOOGLE SEARCH CONSOLE VERIFICATION -->
-        <meta name="google-site-verification" content="BSqafeLBusLaK_-_FRVotLsSoEpz4idA0fCm_rebsvw" />
+        <meta
+            name="google-site-verification"
+            content="BSqafeLBusLaK_-_FRVotLsSoEpz4idA0fCm_rebsvw"
+        />
 
         <!-- FAVICON -->
         <link rel="icon" type="image/png" href="/gigs-kito-favicon.png?v=2" />
@@ -27,35 +44,20 @@ import 'lenis/dist/lenis.css';
         <!-- OPEN GRAPH -->
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Gigs Kito" />
-        <meta
-            property="og:title"
-            content="Gigs Kito — Independent Music Media from Bengkulu"
-        />
-        <meta
-            property="og:description"
-            content="Gigs Kito is an independent music media from Bengkulu, exploring, documenting, and publishing stories around the local music scene. Powered by Sound."
-        />
-        <meta
-            property="og:image"
-            content="https://YOUR-DOMAIN.com/images/og-image.jpg"
-        />
+        <meta property="og:url" content={canonicalURL.href} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={ogImageURL.href} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Gigs Kito — Powered by Sound." />
 
         <!-- TWITTER / X CARD -->
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-            name="twitter:title"
-            content="Gigs Kito — Independent Music Media from Bengkulu"
-        />
-        <meta
-            name="twitter:description"
-            content="Independent music media from Bengkulu. Powered by Sound."
-        />
-        <meta
-            name="twitter:image"
-            content="https://YOUR-DOMAIN.com/images/og-image.jpg"
-        />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImageURL.href} />
+        <meta name="twitter:image:alt" content="Gigs Kito — Powered by Sound." />
 
         <meta name="generator" content={Astro.generator} />
     </head>
