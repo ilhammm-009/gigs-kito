@@ -1,4 +1,3 @@
-```astro
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
@@ -29,7 +28,7 @@ import photos from '../../../data/photos.json';
             {photos.map((photo, index) => (
                 <button
                     class="photo-card"
-                    data-photo={photo.image}
+                    data-index={index}
                     aria-label={`View photo ${index + 1}`}
                 >
                     <img
@@ -44,7 +43,26 @@ import photos from '../../../data/photos.json';
 
     <dialog id="photo-lightbox">
         <button class="close-button" aria-label="Close photo">✕</button>
+
+        <button
+            type="button"
+            class="lightbox-nav prev-photo"
+            aria-label="Previous photo"
+        ></button>
+
         <img id="lightbox-image" src="" alt="Photo preview" />
+
+        <button
+            type="button"
+            class="lightbox-nav next-photo"
+            aria-label="Next photo"
+        ></button>
+
+        <div class="lightbox-counter">
+            <span id="lightbox-current">01</span>
+            <span>/</span>
+            <span id="lightbox-total">{String(photos.length).padStart(2, '0')}</span>
+        </div>
     </dialog>
 </Layout>
 
@@ -79,32 +97,91 @@ import photos from '../../../data/photos.json';
     const lightbox = document.querySelector<HTMLDialogElement>('#photo-lightbox');
     const lightboxImage = document.querySelector<HTMLImageElement>('#lightbox-image');
     const closeButton = document.querySelector<HTMLButtonElement>('.close-button');
+    const previousButton = document.querySelector<HTMLButtonElement>('.prev-photo');
+    const nextButton = document.querySelector<HTMLButtonElement>('.next-photo');
+    const currentCounter = document.querySelector<HTMLSpanElement>('#lightbox-current');
 
-    document.querySelectorAll<HTMLButtonElement>('.photo-card').forEach((card) => {
-        card.addEventListener('click', () => {
-            const photo = card.dataset.photo;
+    const photoCards = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('.photo-card')
+    );
 
-            if (photo && lightbox && lightboxImage) {
-                lightboxImage.src = photo;
-                lightbox.showModal();
+    const photoImages = photoCards.map((card) => {
+        const image = card.querySelector('img');
 
-                if (!prefersReducedMotion.matches) {
-                    gsap.fromTo(
-                        lightboxImage,
-                        {
-                            opacity: 0,
-                            scale: 0.94,
-                        },
-                        {
-                            opacity: 1,
-                            scale: 1,
-                            duration: 0.4,
-                            ease: 'power2.out',
-                        }
-                    );
+        return {
+            src: image?.src || '',
+            alt: image?.alt || 'Photo preview',
+        };
+    });
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    function updateLightbox() {
+        if (!lightboxImage || !currentCounter || photoImages.length === 0) return;
+
+        const photo = photoImages[currentIndex];
+
+        lightboxImage.src = photo.src;
+        lightboxImage.alt = photo.alt;
+
+        currentCounter.textContent = String(currentIndex + 1).padStart(2, '0');
+
+        if (previousButton) {
+            previousButton.disabled = currentIndex === 0;
+        }
+
+        if (nextButton) {
+            nextButton.disabled = currentIndex === photoImages.length - 1;
+        }
+
+        if (!prefersReducedMotion.matches) {
+            gsap.fromTo(
+                lightboxImage,
+                {
+                    opacity: 0,
+                    scale: 0.96,
+                },
+                {
+                    opacity: 1,
+                    scale: 1,
+                    duration: 0.3,
+                    ease: 'power2.out',
                 }
-            }
+            );
+        }
+    }
+
+    function openLightbox(index: number) {
+        if (!lightbox || photoImages.length === 0) return;
+
+        currentIndex = index;
+        updateLightbox();
+        lightbox.showModal();
+    }
+
+    function changePhoto(direction: number) {
+        const nextIndex = currentIndex + direction;
+
+        if (nextIndex < 0 || nextIndex >= photoImages.length) return;
+
+        currentIndex = nextIndex;
+        updateLightbox();
+    }
+
+    photoCards.forEach((card, index) => {
+        card.addEventListener('click', () => {
+            openLightbox(index);
         });
+    });
+
+    previousButton?.addEventListener('click', () => {
+        changePhoto(-1);
+    });
+
+    nextButton?.addEventListener('click', () => {
+        changePhoto(1);
     });
 
     closeButton?.addEventListener('click', () => {
@@ -116,6 +193,38 @@ import photos from '../../../data/photos.json';
             lightbox.close();
         }
     });
+
+    // KEYBOARD NAVIGATION
+    document.addEventListener('keydown', (event) => {
+        if (!lightbox?.open) return;
+
+        if (event.key === 'ArrowLeft') {
+            changePhoto(-1);
+        }
+
+        if (event.key === 'ArrowRight') {
+            changePhoto(1);
+        }
+    });
+
+    // TOUCH SWIPE NAVIGATION
+    lightboxImage?.addEventListener('touchstart', (event) => {
+        touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightboxImage?.addEventListener('touchend', (event) => {
+        touchEndX = event.changedTouches[0].screenX;
+
+        const swipeDistance = touchEndX - touchStartX;
+
+        if (Math.abs(swipeDistance) < 50) return;
+
+        if (swipeDistance < 0) {
+            changePhoto(1);
+        } else {
+            changePhoto(-1);
+        }
+    }, { passive: true });
 
     // PAGE ANIMATIONS
     if (!prefersReducedMotion.matches) {
@@ -174,7 +283,7 @@ import photos from '../../../data/photos.json';
         });
 
         // MOTION HOVER
-        document.querySelectorAll<HTMLElement>('.photo-card').forEach((card) => {
+        photoCards.forEach((card) => {
             hover(card, () => {
                 animate(
                     card,
@@ -262,9 +371,10 @@ import photos from '../../../data/photos.json';
         letter-spacing: 0;
     }
 
+    /* PHOTO GRID */
     .photo-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
         margin-top: 100px;
     }
@@ -292,6 +402,7 @@ import photos from '../../../data/photos.json';
         transform: scale(1.04);
     }
 
+    /* LIGHTBOX */
     #photo-lightbox {
         position: fixed;
         inset: 0;
@@ -300,11 +411,12 @@ import photos from '../../../data/photos.json';
         height: 100%;
         max-height: none;
         margin: 0;
-        padding: 50px;
+        padding: 70px 100px;
         border: none;
-        background: rgba(0, 0, 0, 0.95);
+        background: rgba(0, 0, 0, 0.96);
         align-items: center;
         justify-content: center;
+        overflow: hidden;
     }
 
     #photo-lightbox[open] {
@@ -312,24 +424,114 @@ import photos from '../../../data/photos.json';
     }
 
     #photo-lightbox::backdrop {
-        background: rgba(0, 0, 0, 0.95);
+        background: rgba(0, 0, 0, 0.96);
     }
 
     #lightbox-image {
         max-width: 100%;
         max-height: 85vh;
         object-fit: contain;
+        touch-action: pan-y;
+        user-select: none;
     }
 
     .close-button {
         position: absolute;
         top: 25px;
         right: 35px;
+        z-index: 3;
         border: none;
         background: none;
         color: white;
         font-size: 2rem;
         cursor: pointer;
+    }
+
+    /* MINIMAL ACID GREEN ARROWS */
+    .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
+        transform: translateY(-50%);
+        transition: opacity 0.2s ease, scale 0.2s ease;
+    }
+
+    .lightbox-nav::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 10px;
+        height: 1.5px;
+        background: var(--color-acid);
+        transform: translateY(-50%);
+    }
+
+    .lightbox-nav::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 6px;
+        height: 6px;
+        border-top: 1.5px solid var(--color-acid);
+        border-right: 1.5px solid var(--color-acid);
+    }
+
+    .prev-photo {
+        left: 35px;
+    }
+
+    .prev-photo::before {
+        left: 7px;
+    }
+
+    .prev-photo::after {
+        left: 7px;
+        transform: translateY(-50%) rotate(-135deg);
+    }
+
+    .next-photo {
+        right: 35px;
+    }
+
+    .next-photo::before {
+        right: 7px;
+    }
+
+    .next-photo::after {
+        right: 7px;
+        transform: translateY(-50%) rotate(45deg);
+    }
+
+    .lightbox-nav:hover:not(:disabled) {
+        scale: 1.15;
+    }
+
+    .lightbox-nav:disabled {
+        opacity: 0.2;
+        cursor: not-allowed;
+    }
+
+    .lightbox-counter {
+        position: absolute;
+        bottom: 25px;
+        left: 50%;
+        display: flex;
+        gap: 10px;
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        transform: translateX(-50%);
+    }
+
+    #lightbox-current {
+        color: var(--color-acid);
     }
 
     @media (max-width: 768px) {
@@ -343,19 +545,40 @@ import photos from '../../../data/photos.json';
         }
 
         .photo-grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
             margin-top: 60px;
         }
 
         #photo-lightbox {
-            padding: 20px;
+            padding: 50px 55px;
+        }
+
+        #lightbox-image {
+            max-width: 100%;
+            max-height: 75vh;
         }
 
         .close-button {
             top: 15px;
             right: 20px;
         }
+
+        .lightbox-nav {
+            width: 24px;
+            height: 24px;
+        }
+
+        .prev-photo {
+            left: 12px;
+        }
+
+        .next-photo {
+            right: 12px;
+        }
+
+        .lightbox-counter {
+            bottom: 18px;
+        }
     }
 </style>
-```
