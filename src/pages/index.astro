@@ -175,19 +175,19 @@ import Navbar from '../components/Navbar.astro';
                 <span class="footer-label">FOLLOW US</span>
 
                 <a href="https://www.instagram.com/gigskito/" target="_blank" rel="noopener noreferrer">
-                    INSTAGRAM ↗
+                    INSTAGRAM <span>↗</span>
                 </a>
 
                 <a href="https://www.tiktok.com/@gigs.kito" target="_blank" rel="noopener noreferrer">
-                    TIKTOK ↗
+                    TIKTOK <span>↗</span>
                 </a>
 
                 <a href="https://wa.me/6282289104292" target="_blank" rel="noopener noreferrer">
-                    WHATSAPP ↗
+                    WHATSAPP <span>↗</span>
                 </a>
 
                 <a href="mailto:gigskito@gmail.com">
-                    EMAIL ↗
+                    EMAIL <span>↗</span>
                 </a>
             </div>
 
@@ -333,5 +333,14 @@ import Navbar from '../components/Navbar.astro';
             });
         }
     </script>
+
+    <style>
+        @media (max-width: 768px) {
+            .contact-links a span,
+            .footer-social a span {
+                display: none;
+            }
+        }
+    </style>
 
 </Layout>
